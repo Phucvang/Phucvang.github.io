@@ -6,7 +6,7 @@ const PUB = path.join(ROOT, "public");
 const SRC_DATA = path.join(ROOT, "src/data");
 const SRC_COMP = path.join(ROOT, "src/components");
 const ORIGIN = "https://phucvang.framer.website";
-const TARGET_ORIGIN = "https://phucvang.github.io";
+const TARGET_ORIGIN = "https://phucvang.space";
 const FC_HOST = "https://framerusercontent.com/";
 
 fs.mkdirSync(PUB, { recursive: true });
