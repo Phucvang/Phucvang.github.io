@@ -11,8 +11,8 @@ const FC_HOST = "https://framerusercontent.com/";
 
 fs.mkdirSync(PUB, { recursive: true });
 
-// Remove legacy folder-index HTML files so Cloudflare Pages serves exact slashless routes (/playground, /work/slug)
-for (const oldDir of ["playground", "about", "contact", "work"]) {
+// Remove legacy folder-index HTML files & old _fc cache dir so Cloudflare Pages serves fresh /_assets/* & exact slashless routes
+for (const oldDir of ["playground", "about", "contact", "work", "_fc"]) {
   fs.rmSync(path.join(PUB, oldDir), { recursive: true, force: true });
 }
 
@@ -84,10 +84,10 @@ function extractRelativeUrls(text, baseUrlPathname) {
 
 function patchJsBundle(txt) {
   let out = txt;
-  out = out.replaceAll("https://framerusercontent.com/", "/_fc/");
-  out = out.replaceAll("https://events.framer.com/script", "/_fc/__noop");
-  out = out.replaceAll("https://framer.com/edit/init.mjs", "/_fc/__noop.mjs");
-  out = out.replaceAll("https://framer.com/edit", "/_fc/__noop");
+  out = out.replaceAll("https://framerusercontent.com/", "/_assets/");
+  out = out.replaceAll("https://events.framer.com/script", "/_assets/__noop");
+  out = out.replaceAll("https://framer.com/edit/init.mjs", "/_assets/__noop.mjs");
+  out = out.replaceAll("https://framer.com/edit", "/_assets/__noop");
 
   // 1. Disable Made in Framer badge hydration in script_main (prevents React #405 & removes badge)
   out = out.replace(
@@ -97,8 +97,8 @@ function patchJsBundle(txt) {
 
   // 2. Fix new URL(rel, base) inside CMS collection module + replace ?range= server call with static .framercms memory slicer
   out = out.replace(
-    /new URL\(`\.\/([^`]+\.framercms)`,`\/_fc\/modules\/([^`]+)\/[^`/]+\.js`\)\.href\.replace\(`\/modules\/`,`\/cms\/`\)/g,
-    "`${location.origin}/_fc/modules/$2/$1`"
+    /new URL\(`\.\/([^`]+\.framercms)`,`\/_assets\/modules\/([^`]+)\/[^`/]+\.js`\)\.href\.replace\(`\/modules\/`,`\/cms\/`\)/g,
+    "`${location.origin}/_assets/modules/$2/$1`"
   );
   out = out.replace(
     /async function w\(e,t\)\{let n=We\(t\),r=\[\],i=0;for\(let e of n\)r\.push\(`\$\{e\.from\}-\$\{e\.to-1\}`\),i\+=e\.to-e\.from;let a=new URL\(e\),o=r\.join\(`,\s*`\);a\.searchParams\.set\(`range`,o\);let s=await U\(a\);if\(s\.status!==200\)throw Error\(`Request failed: \$\{s\.status\} \$\{s\.statusText\}`\);let c=await s\.arrayBuffer\(\),l=new Uint8Array\(c\);if\(l\.length!==i\)throw Error\(`Request failed: Unexpected response length`\);let u=new it,d=0;for\(let e of n\)\{let t=e\.to-e\.from,n=d\+t,r=l\.subarray\(d,n\);u\.write\(e\.from,r\),d=n\}return t\.map\(e=>u\.read\(e\.from,e\.to-e\.from\)\)\}/g,
@@ -115,23 +115,25 @@ function patchJsBundle(txt) {
     "try{return new URL(e,location.origin).href}catch{return e}"
   );
 
-  // 4. Rewrite binary .framercms JSON URLs to local /_fc/ at decode time
+  // 4. Rewrite binary .framercms JSON URLs to local /_assets/ at decode time
   out = out.replace(
     "readJson(){let e=this.readString();return JSON.parse(e)}",
-    'readJson(){let e=this.readString().replaceAll("https://framerusercontent.com/","/_fc/");return JSON.parse(e)}'
+    'readJson(){let e=this.readString().replaceAll("https://framerusercontent.com/","/_assets/");return JSON.parse(e)}'
   );
   return out;
 }
 
 function cleanHtml(html) {
   let out = html;
+  out = out.replace(/<!--\s*Made in Framer[^>]*-->\r?\n?/gi, "");
   out = out.replace(/<script\b[^>]*\bsrc="https:\/\/events\.framer\.com\/[^"]*"[^>]*><\/script>/gi, "");
-  out = out.replaceAll("https://framer.com/edit/init.mjs", "/_fc/__noop.mjs");
-  out = out.replaceAll("https://framer.com/edit", "/_fc/__noop");
+  out = out.replace(/^[ \t]*<div id="__framer-badge-container">[^\r\n]*<\/div>[ \t]*\r?\n?/gm, "");
+  out = out.replaceAll("https://framer.com/edit/init.mjs", "/_assets/__noop.mjs");
+  out = out.replaceAll("https://framer.com/edit", "/_assets/__noop");
   const hideStyle = `<style id="pf-clean-host">#__framer-badge-container,.__framer-badge,[class*="__framer-badge"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important}</style>`;
   out = out.replace("</head>", `${hideStyle}\n</head>`);
-  out = out.replaceAll("https://framerusercontent.com/", "/_fc/");
-  out = out.replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/_fc\\/");
+  out = out.replaceAll("https://framerusercontent.com/", "/_assets/");
+  out = out.replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/_assets\\/");
   out = out.replaceAll(ORIGIN, TARGET_ORIGIN);
   return out;
 }
@@ -177,7 +179,7 @@ async function processQueue() {
       await Promise.all(
         slice.map(async (pathname) => {
           const decodedPath = decodeURIComponent(pathname);
-          const localFile = path.join(PUB, "_fc", decodedPath);
+          const localFile = path.join(PUB, "_assets", decodedPath);
           fs.mkdirSync(path.dirname(localFile), { recursive: true });
           const url = `https://framerusercontent.com${pathname}`;
           const res = await fetch(url);
@@ -205,8 +207,8 @@ async function processQueue() {
 
 await processQueue();
 
-fs.writeFileSync(path.join(PUB, "_fc/__noop"), "", "utf8");
-fs.writeFileSync(path.join(PUB, "_fc/__noop.mjs"), "export const createEditorBar = () => () => null;\nexport default {};\n", "utf8");
+fs.writeFileSync(path.join(PUB, "_assets/__noop"), "", "utf8");
+fs.writeFileSync(path.join(PUB, "_assets/__noop.mjs"), "export const createEditorBar = () => () => null;\nexport default {};\n", "utf8");
 
 for (const [outFile, html] of rawHtmlByFile.entries()) {
   const fullOut = path.join(PUB, outFile);
@@ -224,7 +226,7 @@ for (const [outFile, html] of rawHtmlByFile.entries()) {
 function toLocalAsset(val) {
   if (!val) return "";
   const u = typeof val === "string" ? val : val.value || val.url || "";
-  return u.replaceAll("https://framerusercontent.com/", "/_fc/");
+  return u.replaceAll("https://framerusercontent.com/", "/_assets/");
 }
 
 const cleanProjects = publishedItems

@@ -5,7 +5,7 @@ Website portfolio cá nhân được đóng gói độc lập và triển khai t
 ## Cấu trúc thư mục
 
 - `public/` — Bản build web hoàn chỉnh (1:1 từng trang `/`, `/playground`, `/about`, `/contact` và toàn bộ 20 trang dự án `/work/:slug`), sẵn sàng deploy trực tiếp lên Cloudflare Pages (`Build output directory: public`).
-- `public/_fc/` — Toàn bộ ảnh, video `.mp4`, font `.woff2` và bundle tương tác đã được tải về self-host.
+- `public/_assets/` — Toàn bộ ảnh, video `.mp4`, font `.woff2` và bundle tương tác đã được tải về self-host.
 - `src/data/projects.json` — Dữ liệu CMS của toàn bộ 20 dự án (tiêu đề, phân loại, mô tả, vai trò, ảnh bìa, nội dung chi tiết & bộ sưu tập ảnh).
 - `src/components/` — Trọn bộ 25 React / TypeScript components của dự án (`ProjectCards.tsx`, `FocusFrame.tsx`, `StickerBoard.tsx`, `LabStage.tsx`, `GalleryDriver_6.tsx`, `MorphHero.tsx`, `TitleLoader.tsx`, `ContactForm.tsx`, v.v.).
 - `scripts/sync-cms.mjs` — Script đồng bộ dữ liệu từ `src/data/projects.json` sang `public/cms-sync.js`.
