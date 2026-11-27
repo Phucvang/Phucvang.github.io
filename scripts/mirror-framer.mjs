@@ -88,6 +88,7 @@ function patchJsBundle(txt) {
   out = out.replaceAll("https://events.framer.com/script", "/_assets/__noop");
   out = out.replaceAll("https://framer.com/edit/init.mjs", "/_assets/__noop.mjs");
   out = out.replaceAll("https://framer.com/edit", "/_assets/__noop");
+  out = out.replaceAll("14phucs@gmail.com", "hello@phucvang.space");
 
   // 1. Disable Made in Framer badge hydration in script_main (prevents React #405 & removes badge)
   out = out.replace(
@@ -130,11 +131,13 @@ function cleanHtml(html) {
   out = out.replace(/^[ \t]*<div id="__framer-badge-container">[^\r\n]*<\/div>[ \t]*\r?\n?/gm, "");
   out = out.replaceAll("https://framer.com/edit/init.mjs", "/_assets/__noop.mjs");
   out = out.replaceAll("https://framer.com/edit", "/_assets/__noop");
+  out = out.replaceAll("14phucs@gmail.com", "hello@phucvang.space");
   const hideStyle = `<style id="pf-clean-host">#__framer-badge-container,.__framer-badge,[class*="__framer-badge"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important}</style>`;
   out = out.replace("</head>", `${hideStyle}\n</head>`);
   out = out.replaceAll("https://framerusercontent.com/", "/_assets/");
   out = out.replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/_assets\\/");
   out = out.replaceAll(ORIGIN, TARGET_ORIGIN);
+  out = out.replaceAll("14phucs@gmail.com", "hello@phucvang.space");
   return out;
 }
 
