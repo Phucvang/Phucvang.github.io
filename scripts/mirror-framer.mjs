@@ -1,0 +1,255 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const PUB = path.join(ROOT, "public");
+const SRC_DATA = path.join(ROOT, "src/data");
+const SRC_COMP = path.join(ROOT, "src/components");
+const ORIGIN = "https://phucvang.framer.website";
+const TARGET_ORIGIN = "https://phucvang.pages.dev";
+const FC_HOST = "https://framerusercontent.com/";
+
+fs.mkdirSync(PUB, { recursive: true });
+
+// 1. Build route list from static pages + published CMS slugs
+const rawCms = JSON.parse(fs.readFileSync(path.join(SRC_DATA, "cms_projects.raw.json"), "utf8"));
+const fieldById = Object.fromEntries(rawCms.fields.map((f) => [f.id, f.name]));
+const publishedItems = rawCms.items.filter((it) => !it.draft);
+
+const routes = [
+  { route: "/", outFile: "index.html" },
+  { route: "/playground", outFile: "playground/index.html" },
+  { route: "/about", outFile: "about/index.html" },
+  { route: "/contact", outFile: "contact/index.html" },
+  ...publishedItems.map((it) => ({
+    route: `/work/${it.slug}`,
+    outFile: `work/${it.slug}/index.html`,
+  })),
+];
+
+const assetQueue = new Set();
+const downloaded = new Map(); // pathname -> localPath
+
+function enqueueUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return;
+  const cleaned = rawUrl
+    .replace(/&amp;/g, "&")
+    .replace(/&#x27;/g, "")
+    .replace(/[),;'"`\\]+$/g, "");
+  if (!cleaned.startsWith(FC_HOST)) return;
+  try {
+    const u = new URL(cleaned);
+    if (u.hostname !== "framerusercontent.com") return;
+    if (!u.pathname || u.pathname === "/" || u.pathname.endsWith("/")) return;
+    if (!path.extname(u.pathname)) return;
+    assetQueue.add(u.pathname);
+  } catch {}
+}
+
+function extractFcUrls(text) {
+  const re = /https:\/\/framerusercontent\.com\/[^\s"'`<>()\\]+/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    enqueueUrl(m[0]);
+  }
+}
+
+function extractRelativeUrls(text, baseUrlPathname) {
+  const baseUrl = `https://framerusercontent.com${baseUrlPathname}`;
+  const patterns = [
+    /(?:from|import)\s*["'](\.\.?\/[^"']+)["']/g,
+    /import\s*\(\s*["'](\.\.?\/[^"']+)["']\s*\)/g,
+    /new\s+URL\(\s*["'](\.\.?\/[^"']+)["']\s*,\s*import\.meta\.url\s*\)/g,
+    /url\(\s*["']?(\.\.?\/[^"')]+)["']?\s*\)/g,
+    /["'](\.\.?\/[^"'\s]+\.(?:mjs|js|css|json|framercms|woff2|woff|ttf|otf|png|jpg|jpeg|webp|gif|svg|mp4|webm|mp3|wav))["']/g,
+  ];
+  for (const re of patterns) {
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      try {
+        const resolved = new URL(m[1], baseUrl);
+        if (resolved.hostname === "framerusercontent.com") {
+          assetQueue.add(resolved.pathname);
+        }
+      } catch {}
+    }
+  }
+}
+
+function cleanHtml(html) {
+  let out = html;
+  // Remove Framer analytics & editor init scripts
+  out = out.replace(/<script[^>]*src="https:\/\/events\.framer\.com\/[^"]*"[^>]*><\/script>/gi, "");
+  out = out.replace(/<script[^>]*>[\s\S]*?framer\.com\/edit\/init\.mjs[\s\S]*?<\/script>/gi, "");
+  // Remove __framer-badge-container div block
+  out = out.replace(/<div id="__framer-badge-container">[\s\S]*?<\/div>\s*(?=<\/body>|<script)/gi, "");
+  // Inject strict badge-hide style + CMS sync hook
+  const hideStyle = `<style id="pf-clean-host">#__framer-badge-container,.__framer-badge,[class*="__framer-badge"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style>`;
+  out = out.replace("</head>", `${hideStyle}\n</head>`);
+  // Rewrite framerusercontent.com -> /_fc/
+  out = out.replaceAll("https://framerusercontent.com/", "/_fc/");
+  // Rewrite canonical / og:url origin
+  out = out.replaceAll(ORIGIN, TARGET_ORIGIN);
+  return out;
+}
+
+console.log(`Fetching ${routes.length} HTML routes from ${ORIGIN}...`);
+const rawHtmlByFile = new Map();
+
+for (const r of routes) {
+  const res = await fetch(`${ORIGIN}${r.route}`, {
+    headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" },
+  });
+  if (!res.ok) throw new Error(`Failed route ${r.route}: ${res.status}`);
+  const html = await res.text();
+  extractFcUrls(html);
+  rawHtmlByFile.set(r.outFile, html);
+  console.log(`  ✓ ${r.route} (${html.length} bytes)`);
+}
+
+// Also fetch 404 page
+{
+  const res404 = await fetch(`${ORIGIN}/__not_found_404__`);
+  const html404 = await res404.text();
+  extractFcUrls(html404);
+  rawHtmlByFile.set("404.html", html404);
+}
+
+// Also scan raw CMS JSON & exported .tsx components for any additional asset URLs
+extractFcUrls(JSON.stringify(rawCms));
+for (const f of fs.readdirSync(SRC_COMP)) {
+  if (f.endsWith(".tsx")) {
+    const content = fs.readFileSync(path.join(SRC_COMP, f), "utf8");
+    extractFcUrls(content);
+  }
+}
+
+console.log(`Initial asset queue: ${assetQueue.size} files. Crawling recursively...`);
+
+const TEXT_EXTS = new Set([".mjs", ".js", ".css", ".json", ".svg", ".txt", ".map"]);
+
+async function processQueue() {
+  const pending = () => Array.from(assetQueue).filter((p) => !downloaded.has(p));
+  let batch;
+  while ((batch = pending()).length > 0) {
+    console.log(`  Downloading batch of ${batch.length} assets...`);
+    const CONCURRENCY = 12;
+    for (let i = 0; i < batch.length; i += CONCURRENCY) {
+      const slice = batch.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        slice.map(async (pathname) => {
+          const decodedPath = decodeURIComponent(pathname);
+          const localFile = path.join(PUB, "_fc", decodedPath);
+          fs.mkdirSync(path.dirname(localFile), { recursive: true });
+          const url = `https://framerusercontent.com${pathname}`;
+          const res = await fetch(url);
+          if (!res.ok) {
+            console.warn(`  ! Warn ${res.status} on ${url}`);
+            downloaded.set(pathname, null);
+            return;
+          }
+          const buf = Buffer.from(await res.arrayBuffer());
+          const ext = path.extname(decodedPath).toLowerCase();
+          const ct = res.headers.get("content-type") || "";
+          if (TEXT_EXTS.has(ext) || ct.includes("javascript") || ct.includes("json") || ct.includes("css") || ct.includes("text/")) {
+            let txt = buf.toString("utf8");
+            extractFcUrls(txt);
+            extractRelativeUrls(txt, pathname);
+            txt = txt.replaceAll("https://framerusercontent.com/", "/_fc/");
+            txt = txt.replaceAll("https://events.framer.com/script", "/_fc/__noop");
+            // Allow self-hosted sticker images in PeelableStickers bundles
+            txt = txt.replace(
+              /try\{const url=new URL\(value\);if\(url\.origin!=="https:\/\/framerusercontent\.com"\|\|url\.username\|\|url\.password\|\|!url\.pathname\.startsWith\("\/images\/"\)\)return null;return url\.href;\}catch\{return null;\}/g,
+              'try{return new URL(value,location.origin).href;}catch{return value;}'
+            );
+            txt = txt.replace(
+              /try\{let t=new URL\(e\);return t\.origin!==`https:\/\/framerusercontent\.com`\|\|t\.username\|\|t\.password\|\|!t\.pathname\.startsWith\(`\/images\/`\)\?null:t\.href\}catch\{return null\}/g,
+              'try{return new URL(e,location.origin).href}catch{return e}'
+            );
+            // Rewrite binary .framercms JSON URLs to local /_fc/ at decode time
+            txt = txt.replace(
+              "readJson(){let e=this.readString();return JSON.parse(e)}",
+              'readJson(){let e=this.readString().replaceAll("https://framerusercontent.com/","/_fc/");return JSON.parse(e)}'
+            );
+            fs.writeFileSync(localFile, txt, "utf8");
+          } else {
+            fs.writeFileSync(localFile, buf);
+          }
+          downloaded.set(pathname, localFile);
+        })
+      );
+    }
+  }
+}
+
+await processQueue();
+
+// Write no-op endpoint in case any runtime code pings /_fc/__noop
+fs.writeFileSync(path.join(PUB, "_fc/__noop"), "", "utf8");
+
+// Write cleaned HTML files
+for (const [outFile, html] of rawHtmlByFile.entries()) {
+  const fullOut = path.join(PUB, outFile);
+  fs.mkdirSync(path.dirname(fullOut), { recursive: true });
+  let cleaned = cleanHtml(html);
+  if (outFile === "index.html") {
+    cleaned = cleaned.replace("</body>", `<script src="/cms-sync.js" defer></script>\n</body>`);
+  }
+  fs.writeFileSync(fullOut, cleaned, "utf8");
+}
+
+// Build clean structured src/data/projects.json
+function toLocalAsset(val) {
+  if (!val) return "";
+  const u = typeof val === "string" ? val : val.value || val.url || "";
+  return u.replaceAll("https://framerusercontent.com/", "/_fc/");
+}
+
+const cleanProjects = publishedItems
+  .map((it) => {
+    const byName = {};
+    for (const [fid, fval] of Object.entries(it.fieldData || {})) {
+      byName[fieldById[fid] || fid] = fval?.value ?? fval;
+    }
+    const image = toLocalAsset(byName["Cover"] || byName["Image"]);
+    const gallery = ["Image1", "Image2", "Image3", "Image4", "Image5", "Image6", "Image 1", "Image 2", "Image 3", "Image 4", "Image 5", "Image 6"]
+      .map((k) => toLocalAsset(byName[k]))
+      .filter(Boolean);
+    const sections = [
+      ["Context", byName["Context"]],
+      ["Challenge", byName["Challenge"]],
+      ["Approach", byName["Approach"]],
+      ["Outcome", byName["Outcome"]],
+    ]
+      .filter((x) => x[1] && String(x[1]).trim())
+      .map(([label, text]) => ({ label, text: String(text) }));
+
+    return {
+      id: it.id,
+      slug: `/work/${it.slug}`,
+      order: Number(byName["Order"] ?? 0),
+      title: String(byName["Title"] || it.slug),
+      kind: String(byName["Type"] || byName["Category"] || ""),
+      desc: String(byName["Description"] || ""),
+      launch: String(byName["Launch"] || byName["Year"] || ""),
+      role: String(byName["Role"] || ""),
+      link: String(byName["LiveLink"] || byName["Live link"] || byName["Link"] || ""),
+      image,
+      sections,
+      gallery: gallery.length ? gallery : image ? [image] : [],
+    };
+  })
+  .sort((a, b) => a.order - b.order);
+
+fs.writeFileSync(path.join(SRC_DATA, "projects.json"), JSON.stringify(cleanProjects, null, 2), "utf8");
+
+// Rewrite framerusercontent.com -> /_fc/ inside exported src/components/*.tsx too
+for (const f of fs.readdirSync(SRC_COMP)) {
+  if (f.endsWith(".tsx")) {
+    const p = path.join(SRC_COMP, f);
+    const txt = fs.readFileSync(p, "utf8").replaceAll("https://framerusercontent.com/", "/_fc/");
+    fs.writeFileSync(p, txt, "utf8");
+  }
+}
+
+console.log(`\n✅ Mirror complete! Total HTML pages: ${rawHtmlByFile.size}, Total self-hosted assets: ${downloaded.size}, Clean CMS projects: ${cleanProjects.length}`);

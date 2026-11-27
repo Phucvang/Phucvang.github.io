@@ -1,0 +1,702 @@
+[
+  {
+    "id": "l4IaTXl6h",
+    "slug": "/work/craftive-studio",
+    "order": 0,
+    "title": "Craftive Studio",
+    "kind": "Creative Agency ",
+    "desc": "Craftive Studio is an editorial digital agency website and flagship Framer template built around Swiss typographic rigor, deep cobalt-blue art direction, and kinetic motion. Designed from the ground up with a full-bleed looping black-hole hero, custom 3D glass icons, and a modular 8-project CMS architecture ready for modern creative practices.",
+    "launch": "2026",
+    "role": "Brand & UI/UX Designer · Framer Developer",
+    "link": "https://craftive-studio.framer.website",
+    "image": "/_fc/images/5QvqlC9Bka4EKaLDavJ9mvqsmk0.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Craftive Studio was conceived as a flagship multi-page web experience for an independent Zurich design & engineering practice—combining museum-grade visual restraint with expressive motion and seamless Framer CMS scalability."
+      },
+      {
+        "label": "Challenge",
+        "text": "Most agency templates feel generic or over-decorated. The challenge was crafting a bespoke, unmistakable visual identity that pairs high-contrast dark obsidian sections with crisp Swiss light grids—while keeping every color token, text style, and CMS collection effortless to customize."
+      },
+      {
+        "label": "Approach",
+        "text": "Engineered a unified Host Grotesk responsive type scale, a cobalt-blue (#0054B5) and deep obsidian-navy (#070D19) token system, a seamless looping Gargantua black-hole video hero, custom Fresnel 3D glass looping icons, a 2×2 Swiss process grid, and 8 cohesive art-directed CMS case studies."
+      },
+      {
+        "label": "Outcome",
+        "text": "Delivered a fast, production-ready 7-page Framer experience spanning Home, Curated Works, CMS Case Studies, About, and Contact—fully calibrated across Desktop, Tablet, and Mobile with smooth scroll reveals and cohesive brand storytelling."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/oLMDlIrSpBSg84koceBVkfX0g.jpg",
+      "/_fc/images/n78Rf6zHJZqKxwTJG25RN3CUXdk.jpg",
+      "/_fc/images/uBF6pqax13NmWUDwXG6gBjGY7FM.jpg",
+      "/_fc/images/LU0KB8n4aSXAh69mQZZ2pX6K74s.jpg",
+      "/_fc/images/CH2y05POs2ftzaUyMNYnea2hrw.jpg",
+      "/_fc/images/jecJhoWa8yxhk1vryTW4uyQthD0.jpg"
+    ]
+  },
+  {
+    "id": "boaNQFR4g",
+    "slug": "/work/de-longhi",
+    "order": 1,
+    "title": "De'Longhi",
+    "kind": "E-commerce · Membership",
+    "desc": "Product-led storefront and VIP Club loyalty programme for De'Longhi's premium Italian coffee machines.",
+    "launch": "2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/TcjHXeztRWvZ9tm2RVuhhxK2lg.png",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "De'Longhi's regional site treated premium machines like any other appliance; the brief was to rebuild around the product."
+      },
+      {
+        "label": "Approach",
+        "text": "Product pages lead with the drink, then the ritual; comparison became a pattern; VIP Club a calm dashboard."
+      },
+      {
+        "label": "Outcome",
+        "text": "A product-led storefront, a findable loyalty programme, and a system the in-house team can extend."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/OBSObbNnfPqEGqFoJcamtQFemoU.jpg",
+      "/_fc/images/7Ab7gHg0x8LUAQGjkbfNpDPShs.jpg",
+      "/_fc/images/2IMROPmogrtvn6MYYtz6rRenSY.jpg"
+    ]
+  },
+  {
+    "id": "HKDVfEFoj",
+    "slug": "/work/eurocham-vn",
+    "order": 3,
+    "title": "EuroCham Vietnam",
+    "kind": "Corporate · Membership organisation",
+    "desc": "Website for the European Chamber of Commerce in Vietnam: events, news and a member directory.",
+    "launch": "2025",
+    "role": "Design Direction · UI/UX Design",
+    "link": "https://eurochamvn.org/",
+    "image": "/_fc/images/OynZ9IF7QmB7RYHiV8Kvfu959Ys.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "EuroCham Vietnam supports European companies through events, advocacy and a member network. The site had to serve members, partners and the press at once."
+      },
+      {
+        "label": "Challenge",
+        "text": "Make a content-heavy site feel trusted and easy to use, with events, news and the member directory simple to find."
+      },
+      {
+        "label": "Approach",
+        "text": "I led the design direction and UI/UX: a clean, structured system of templates and components, with clear hierarchy and imagery that keep dense content readable."
+      },
+      {
+        "label": "Outcome",
+        "text": "A clearer, more credible site for the chamber, with a simple path from events and news to membership."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/D85UlB3epQyCGtHUHMAuvNtvKk.webp",
+      "/_fc/images/hLhoKLbpTxG2DuOWNLMU5f9OY.webp",
+      "/_fc/images/yZ46v0cnM4vMGlyANkJOtx2Mbts.webp",
+      "/_fc/images/nqEQkH40RJnGFtDpvTBVrgQf8.webp",
+      "/_fc/images/aeWGORKsOMlRJ1a0tUYG34nI.webp"
+    ]
+  },
+  {
+    "id": "i3k67kNF2",
+    "slug": "/work/eurocham-cambodia",
+    "order": 3.5,
+    "title": "EuroCham Cambodia",
+    "kind": "Corporate · Membership organisation",
+    "desc": "Website for the European Chamber of Commerce in Cambodia: events, news and a member directory.",
+    "launch": "2025",
+    "role": "Design Direction · UI/UX Design",
+    "link": "",
+    "image": "/_fc/images/mKJMSGqXlh1PlMsCwxmzdvprnQ.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "EuroCham Cambodia supports European companies through events, advocacy and a member network. The site had to serve members, partners and the press at once."
+      },
+      {
+        "label": "Challenge",
+        "text": "Make a content-heavy site feel trusted and easy to use, with events, news and the member directory simple to find."
+      },
+      {
+        "label": "Approach",
+        "text": "I led the design direction and UI/UX, adapting the chamber’s shared system of templates and components with its own colours and imagery, so the site stays clear and readable."
+      },
+      {
+        "label": "Outcome",
+        "text": "A clearer, more credible site for the chamber, with a simple path from events and news to membership."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/pQjdmB4FMz69aSwBCnvSk463TE.webp",
+      "/_fc/images/Hvt8uwKMOCn1Q9lEyqkya8kAdf8.webp",
+      "/_fc/images/cpZ9YAeI7YeGUZK3pdrVxU8y48.webp",
+      "/_fc/images/x2iVmoornqciZTYdux1nQmnD0.webp",
+      "/_fc/images/E6jPCXVwzQy1HFbooO2dZ5muAQ.webp"
+    ]
+  },
+  {
+    "id": "BMDxxpurx",
+    "slug": "/work/agis",
+    "order": 5,
+    "title": "Agis",
+    "kind": "Healthcare · Corporate website",
+    "desc": "Website for Adelaide Gastrointestinal Specialists, a gastroenterology practice in South Australia.",
+    "launch": "2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/2NSDE4xjwCtrjutCB6tApJ3eU.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "AGIS is a group of gastroenterologists in Adelaide. Patients, referring GPs and hospital staff each come to the site for something different."
+      },
+      {
+        "label": "Challenge",
+        "text": "Let patients, GPs and hospitals reach their own answers quickly, with the phone number always within reach."
+      },
+      {
+        "label": "Approach",
+        "text": "Information architecture and visual design around services, doctors, hospitals and resources, with a constant call action and calm, trustworthy imagery."
+      },
+      {
+        "label": "Outcome",
+        "text": "A clearer, more reassuring site that routes each visitor to the right page in a click or two."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/xCJXxcSUfkZc3964E7Ojnox5O8w.webp",
+      "/_fc/images/cjGMlo5KkUJbgVDa5Th8ci6QF4.webp",
+      "/_fc/images/LcAOuhdGP1mG9ZQqmD3cbTDhUN0.webp",
+      "/_fc/images/YL7DY8rQEyBFwuGGmvJcOY99k.webp",
+      "/_fc/images/0vOZcpJwXUVB0RcVzBvUqYq8.webp"
+    ]
+  },
+  {
+    "id": "jo9S6ZJUd",
+    "slug": "/work/cpap-discount-warehouse",
+    "order": 6,
+    "title": "CPAP Discount Warehouse",
+    "kind": "E-commerce · Australia",
+    "desc": "Online store for CPAP machines, masks and accessories in Australia, built around reassurance.",
+    "launch": "2023-2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/5CTXFpY06HZbzSw8poGcakUsE.png",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Many customers buy a medical device for the first time and need reassurance as much as price."
+      },
+      {
+        "label": "Approach",
+        "text": "Guided entry by need, plain product pages explaining fit, and trust signals where hesitation happens."
+      },
+      {
+        "label": "Outcome",
+        "text": "A storefront that feels like advice, not a catalogue."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/h7Aa1rFIzWUnjCABQLaJk1eERg.jpg"
+    ]
+  },
+  {
+    "id": "QOz2kXTtL",
+    "slug": "/work/pacelli-arredamenti",
+    "order": 7,
+    "title": "Pacelli Arredamenti",
+    "kind": "Interior · Editorial",
+    "desc": "Editorial website for an Italian interior and furniture studio, led by atmosphere and craft.",
+    "launch": "2024",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/aNMUVUAQcW2RJnNLXC3xYufkCw.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Pacelli's work is sold through atmosphere and craft, not specifications."
+      },
+      {
+        "label": "Approach",
+        "text": "Large photography, generous white space, projects as stories, with a quiet catalogue for quotes."
+      },
+      {
+        "label": "Outcome",
+        "text": "An editorial site where the furniture and the atmosphere lead."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/5y8DaoWucGVrBEVDSPIFTejeYmg.webp",
+      "/_fc/images/yLYa7PFnKNDlUb2TGvGKfQy9P8.webp",
+      "/_fc/images/LTv5oLv2Kd6p0ZkkDSSjYJhSzQ.webp",
+      "/_fc/images/B5fkn8tjgiqPYvvCwjHMxneEw.webp",
+      "/_fc/images/Z7jkH92wE5i2M8dqCfEBs1EF6ks.webp"
+    ]
+  },
+  {
+    "id": "hEras7kso",
+    "slug": "/work/titan-heavy-lift",
+    "order": 8,
+    "title": "Titan Heavy Lift",
+    "kind": "Industrial · Heavy lift (Australia)",
+    "desc": "Website for a Western Australian crane-hire company, built around its fleet and lift-plan requests.",
+    "launch": "2026",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/SPE7h6OIjhl4Gpl9f5I6xT5axE.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Customers need to know quickly: which machine, what capacity, is it available."
+      },
+      {
+        "label": "Approach",
+        "text": "A filterable crane directory with capacities and specs, project case studies, and a short quote request."
+      },
+      {
+        "label": "Outcome",
+        "text": "A bolder industrial site that is quick to scan and takes project managers straight to a lift-plan request."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/I3xON6XgEuwCdKDjNG3CgGgyRzM.webp",
+      "/_fc/images/vMY4nDaHPxymbWBRSrJCZDDAyk.webp",
+      "/_fc/images/fHzPzJxtXtEppHF1QPrsAXuVJ8.webp",
+      "/_fc/images/XO7rcHNLooxuIt67ss2XyAz1g.webp",
+      "/_fc/images/5CyGZZe8Wi8hJEOJz5yxI8Xw75M.webp"
+    ]
+  },
+  {
+    "id": "v3v0j1vKt",
+    "slug": "/work/eight9-digital",
+    "order": 9,
+    "title": "Eight9 Digital",
+    "kind": "Agency",
+    "desc": "Website for Eight9 Digital, a Ho Chi Minh City agency that designs and builds websites and apps.",
+    "launch": "June 2026",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/SxEDlhck2eislpbZbDmfAyUbo.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "E9's own site had to prove the standard it sells."
+      },
+      {
+        "label": "Approach",
+        "text": "Positioning-led structure; motion kept purposeful; cases lead with the client problem."
+      },
+      {
+        "label": "Outcome",
+        "text": "A clean agency site that shows the standard of work the studio sells."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/Aj2nkmnikeev244w6NIzuIOLX1Y.webp",
+      "/_fc/images/a0ZqrbG0x5mB3ob4R8TnRFDk7FY.webp",
+      "/_fc/images/slFLOrw4cZDFlBkpDPphZCI3uY.webp",
+      "/_fc/images/ebev6mPFC2AfKVg0oEoAZ5uhbs.webp",
+      "/_fc/images/1xI7p7DH1zQIC8kXBPGZBNGXVPk.webp"
+    ]
+  },
+  {
+    "id": "YfuLJM3vZ",
+    "slug": "/work/bao-quy-dulux",
+    "order": 10,
+    "title": "Bảo Quý Dulux",
+    "kind": "Retail website",
+    "desc": "Paint retail website for Bảo Quý Dulux that starts from colour and room, not product codes.",
+    "launch": "2026",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/Fc9Tu3mNzCa7xRfelat4DMj1ShY.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Customers arrive with a colour in mind and a room to paint, not a product code."
+      },
+      {
+        "label": "Approach",
+        "text": "Starts from colour and room, narrows to the right product, quantity and store."
+      },
+      {
+        "label": "Outcome",
+        "text": "A retail site that helps people choose colour by room and mood before they choose a product."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/UBlb5QN0DbYmaVYnoqR6PwyTOY.webp",
+      "/_fc/images/WWdOhXiSqbgVTOvv1I23iM2m4fI.webp",
+      "/_fc/images/2RDheXHewGj0epHV4mgqEttI.webp",
+      "/_fc/images/NaKfMZAoCyaL3eYoXtU3lo9250.webp",
+      "/_fc/images/pySTvnC2TQrEMCluTPxlgxRiao.webp"
+    ]
+  },
+  {
+    "id": "aslOHDARN",
+    "slug": "/work/globalxapac",
+    "order": 11,
+    "title": "GlobalXApac",
+    "kind": "Airline · Charter (Asia-Pacific)",
+    "desc": "Website for GlobalX APAC Airlines, the Asia-Pacific charter and ACMI airline venture.",
+    "launch": "2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/60FMV493G5my0NyPynImOAko7nc.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "GlobalX APAC is a charter and ACMI airline venture for the region, so the site speaks to charter clients and partners before individual travellers."
+      },
+      {
+        "label": "Approach",
+        "text": "Two clear paths from the homepage — book a flight or request a charter — with fleet pages."
+      },
+      {
+        "label": "Outcome",
+        "text": "A confident, brand-led airline site with a clear route for charter enquiries."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/6wP3AtrT9cY0TsnJjeqgrVh2ckY.webp",
+      "/_fc/images/pHfiP7e1yAJbT2cMybwOzyVOXk.webp",
+      "/_fc/images/jM7HpqnwP80zHAPxFQe2jOlFE.webp",
+      "/_fc/images/S33t38THSLfl3drTMSDP9jOWsiM.webp",
+      "/_fc/images/GFEdrvhxMmmhzHV1A3v77EiuHM0.webp"
+    ]
+  },
+  {
+    "id": "jfN79HRz0",
+    "slug": "/work/reglaze-au",
+    "order": 12,
+    "title": "Reglaze.au",
+    "kind": "Branding",
+    "desc": "Brand identity for an Australian bathroom re-finishing service.",
+    "launch": "2025",
+    "role": "Brand & Digital Designer",
+    "link": "",
+    "image": "/_fc/images/yUCkdY43Pj4T2J8CbSDU6Amb98.png",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Reglaze is an Australian bathroom and surface re-finishing service."
+      },
+      {
+        "label": "Approach",
+        "text": "Logo, colour and type built around the before/after promise of the service."
+      },
+      {
+        "label": "Outcome",
+        "text": "A clear, confident identity for a bathroom re-finishing service."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/WDDu88PrQWU1UiWj09ucD5qDrg4.png",
+      "/_fc/images/voW21kfCkYhQR0YtjjkvB7rog.png",
+      "/_fc/images/qQBF9n01SkwMdXiTGGO8AyiuJkg.png",
+      "/_fc/images/xnsD6EMj1qXgeFunDtlAQHstnU.png",
+      "/_fc/images/hsQfgmsUAGzgdJzaOM7jG4CtG4.png",
+      "/_fc/images/uXatnqxKAGQHeXPI3UNgw2T2xY.png"
+    ]
+  },
+  {
+    "id": "hOYrLgVMb",
+    "slug": "/work/eden-towers",
+    "order": 14,
+    "title": "Eden Towers",
+    "kind": "Real estate",
+    "desc": "Logo and wordmark for Eden Towers, a real-estate development with a leaf-marked identity.",
+    "launch": "2026",
+    "role": "Brand Designer",
+    "link": "",
+    "image": "/_fc/images/qAxaeaGVVjH0e1GUCk1OfRQosqM.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Eden Towers is a real-estate development needing a mark."
+      },
+      {
+        "label": "Approach",
+        "text": "Logo and wordmark exploration — a mark that reads on hoardings, brochures and screens."
+      },
+      {
+        "label": "Outcome",
+        "text": "A distinctive wordmark that gives the development a memorable identity."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/Er3g7ahyXXhBSb3aiQt7Gqbgs.webp",
+      "/_fc/images/f7RVz1klDgXsKF7wM9zUmhGU8.webp",
+      "/_fc/images/hpZHDCS8S1yxlrGP9H13dvq3p0.webp",
+      "/_fc/images/WMpexumnRxXqYZgz9sSW3Q2bD6g.webp",
+      "/_fc/images/j9DIia8y8xaeG6FfVLQDTi0mKnM.webp"
+    ]
+  },
+  {
+    "id": "pIMB949Qa",
+    "slug": "/work/an-hideaway-resort",
+    "order": 16,
+    "title": "An Hideaway Resort",
+    "kind": "Hospitality · Resort",
+    "desc": "Website for a boutique resort in Ninh Binh, set among limestone karst near Trang An.",
+    "launch": "2026",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/8Pn7XBYcQPTL55yQpOdoF2PNw8.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "A small resort whose appeal is its setting. The site has to sell the landscape and the calm before the rooms."
+      },
+      {
+        "label": "Challenge",
+        "text": "Let guests feel the place first, then find rooms, rates and how to get there without friction."
+      },
+      {
+        "label": "Approach",
+        "text": "Full-bleed photography, a quiet type system and a short path from inspiration to booking."
+      },
+      {
+        "label": "Outcome",
+        "text": "A calm, image-led site that presents the resort as a place to slow down."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/7GxBdX13nzlSL3EWLHADmlo.webp",
+      "/_fc/images/Kg9yl63JPJqIYPKliByTAXuEjrs.webp",
+      "/_fc/images/pQZjzNa6ZIL3JVfMoPAGBSgbo.webp",
+      "/_fc/images/r9hG6eVRMhvlRvUiRkWZmKdE4.webp",
+      "/_fc/images/4DpPFwopcBPH1VtZiBtHaI9qWy4.webp"
+    ]
+  },
+  {
+    "id": "k0NkyBXeP",
+    "slug": "/work/glo-365",
+    "order": 17,
+    "title": "GLO 365",
+    "kind": "Beauty · Brand website",
+    "desc": "Brand website for GLO365, a skin-care label led by close-up beauty photography.",
+    "launch": "2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/J5P5YcC8QCNQ19Xd1Xu7U0D0TPQ.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "A skin-care brand where the product is judged by how skin looks, so imagery has to lead."
+      },
+      {
+        "label": "Challenge",
+        "text": "Make a product-led beauty brand feel clean, premium and easy to browse."
+      },
+      {
+        "label": "Approach",
+        "text": "Warm, minimal layouts with large portrait photography and a light, confident wordmark."
+      },
+      {
+        "label": "Outcome",
+        "text": "A premium, uncluttered site that lets the product and the skin speak."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/pZKMev9Ip6eW2fkkZmtXx44qLI.webp",
+      "/_fc/images/oBOVX1hRrLAM1u5UlL0kpYZcuN8.webp",
+      "/_fc/images/jMapFpZHHMGmP1ERNrmGyXDZGeU.webp",
+      "/_fc/images/WARgKvVFIaIhraXMhb9xjEW2zC4.webp",
+      "/_fc/images/6La8HlW3BxMKsBvnhRS40HoBI.webp"
+    ]
+  },
+  {
+    "id": "GNnH8F0FT",
+    "slug": "/work/start-and-go",
+    "order": 18,
+    "title": "Start & Go",
+    "kind": "Corporate website",
+    "desc": "Corporate website for a service company that positions itself as a partner in its clients’ challenges.",
+    "launch": "2024",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/f7GFSDbwoP9O7WKtpCsxW4N7M.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "A service company that sells trust and responsiveness, not a physical product."
+      },
+      {
+        "label": "Challenge",
+        "text": "Explain the offer in plain language and make contact the easiest next step."
+      },
+      {
+        "label": "Approach",
+        "text": "Friendly illustration, a bold blue type system and clear contact options on every page."
+      },
+      {
+        "label": "Outcome",
+        "text": "An approachable corporate site with a simple path to get in touch."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/5JyzuclRBZ41aV706hE5sgRUk9c.webp",
+      "/_fc/images/bOoEiqFyJ1YEKAbkfNxH0mEay5A.webp",
+      "/_fc/images/N9HRxfrBGIjSEzXJGrdGLwjKak.webp",
+      "/_fc/images/sZviDiBOplkXy8ZipkQOtYRc3sE.webp",
+      "/_fc/images/jYCDwkb4M0JnFCBFZyYmRGL9kA.webp"
+    ]
+  },
+  {
+    "id": "dIHLK6NBN",
+    "slug": "/work/osaka",
+    "order": 19,
+    "title": "Osaka",
+    "kind": "E-commerce · Product configurator",
+    "desc": "Custom teamwear designer for the Osaka hockey brand: choose pattern, colours and text, then preview the kit.",
+    "launch": "2025",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/VxAiEuMVIiwKejZTHyF4VDMoWDs.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "Osaka sells hockey equipment and team kits. Teams want to design their own kit and see it before they order."
+      },
+      {
+        "label": "Challenge",
+        "text": "Make a multi-step kit designer feel simple, with a live preview and a clear price."
+      },
+      {
+        "label": "Approach",
+        "text": "A focused configurator with tabs for design, colours, graphics and text, a large live preview and a single continue action."
+      },
+      {
+        "label": "Outcome",
+        "text": "A configurator that turns kit design into a short, visual flow."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/XmUBX67lTLLxBDwXQ7z4PfvXyLg.webp",
+      "/_fc/images/4JbExPuewgM6FsKfIc4r0emsvlk.webp",
+      "/_fc/images/QSSYoFl4SVgGLCEe0GFnio8A.webp",
+      "/_fc/images/jhigjAD86VpO1F507Ug5demhsdA.webp",
+      "/_fc/images/GZ6omJBdbgRSThFrI81VNJo5fM.webp"
+    ]
+  },
+  {
+    "id": "hbRxUxJtc",
+    "slug": "/work/zoodoo-da-lat",
+    "order": 20,
+    "title": "ZooDoo Da Lat",
+    "kind": "Tourism · Ticketing",
+    "desc": "Bilingual website and ticket booking for an animal-friendly zoo and café in Da Lat’s pine hills.",
+    "launch": "2026",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/dmZqzpiQ8osovfiscrMEkl6wOmg.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "ZooDoo is an Australian-style zoo and café near Da Lat where visitors meet and feed friendly animals. Families plan the trip from their phones."
+      },
+      {
+        "label": "Challenge",
+        "text": "Put the practical answers first (hours, tour length, address, ticket price) and make booking quick."
+      },
+      {
+        "label": "Approach",
+        "text": "A warm, photo-led home page, a key-facts bar with opening hours, tour time and ticket price, a clear booking action and a VN / EN switch."
+      },
+      {
+        "label": "Outcome",
+        "text": "A friendly site that answers the planning questions and turns interest into a booking."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/yDlzqKSyDAYY26RExSUZoRdKg.webp",
+      "/_fc/images/YyehWuAsuJqHgL70Uh6XtYIZa4.webp",
+      "/_fc/images/lJy60QtiS6PjWvJ6gxtbtq6Ka4c.webp",
+      "/_fc/images/LVNeK6eF6BDILIAZGKFGaP7RaH4.webp",
+      "/_fc/images/L8kGH5FfRXW6tTAQ6iHOk81JYxA.webp"
+    ]
+  },
+  {
+    "id": "lh3U6g14C",
+    "slug": "/work/restup",
+    "order": 21,
+    "title": "Restup",
+    "kind": "Healthcare · Telehealth",
+    "desc": "Website for an online doctor-consultation service, designed to feel human and trustworthy.",
+    "launch": "2023",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/IKBWZDmHeHwgd9WmoVFWtndg3I.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "A telehealth service where the first impression has to feel human and trustworthy."
+      },
+      {
+        "label": "Challenge",
+        "text": "Make talking to a doctor online feel as easy and reassuring as a visit in person."
+      },
+      {
+        "label": "Approach",
+        "text": "Bright, clean layouts, human photography and a simple route to book a consultation."
+      },
+      {
+        "label": "Outcome",
+        "text": "A welcoming healthcare site that lowers the barrier to a first consultation."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/piU76KcyUBPXdt960p5kpP0so.webp",
+      "/_fc/images/EvM7nv3LYr4D3lnVsg5Gd71q0Z8.webp",
+      "/_fc/images/C5GITYAY8rFCHc2L4v4SXefq4.webp",
+      "/_fc/images/w7UGXRfFSDcM7wcUBSYoCiJaB5U.webp",
+      "/_fc/images/Ryk49HUHLbVxClwjrDNy0R19xE.webp"
+    ]
+  },
+  {
+    "id": "WO2NzkWpy",
+    "slug": "/work/index-partners",
+    "order": 22,
+    "title": "Index Partners",
+    "kind": "Finance · Advisory",
+    "desc": "Brand and website for a corporate-finance advisory firm, with a quiet serif identity.",
+    "launch": "2024",
+    "role": "UI/UX Designer",
+    "link": "",
+    "image": "/_fc/images/Y8Wgmd5F4wN2vebPkc1FLpaV9LM.jpg",
+    "sections": [
+      {
+        "label": "Context",
+        "text": "An advisory firm whose clients choose on credibility, discretion and judgement."
+      },
+      {
+        "label": "Challenge",
+        "text": "Look established and precise without feeling cold."
+      },
+      {
+        "label": "Approach",
+        "text": "A serif wordmark, a deep-blue palette with a glass-like texture, and restrained layouts that keep the text in front."
+      },
+      {
+        "label": "Outcome",
+        "text": "A quiet, authoritative identity that suits a boutique advisory firm."
+      }
+    ],
+    "gallery": [
+      "/_fc/images/bWoPQ2tUw1ghXiYvDDlNNjo3K0o.webp",
+      "/_fc/images/jigEYLRwspcikr4wJnmXVYkBVWY.webp",
+      "/_fc/images/vFf5FDlMyaceBAYWMx6cOdSUZA.webp",
+      "/_fc/images/8GrYLV339mgAnyXss4X6i0rKJuY.webp",
+      "/_fc/images/DjjgjeoCeVkPa1Ophjd2rET1E8.webp"
+    ]
+  }
+]

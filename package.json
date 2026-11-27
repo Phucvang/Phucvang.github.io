@@ -1,0 +1,12 @@
+{
+  "name": "phucvang-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phúc Nguyễn (Phuc Vang) — Portfolio 2026 standalone build & React/TypeScript components for Cloudflare Pages",
+  "scripts": {
+    "sync": "node scripts/sync-cms.mjs",
+    "build": "node scripts/sync-cms.mjs",
+    "preview": "npx serve public -l 4173"
+  }
+}
