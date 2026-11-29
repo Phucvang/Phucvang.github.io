@@ -136,6 +136,9 @@ function patchJsBundle(txt) {
     "readJson(){let e=this.readString();return JSON.parse(e)}",
     'readJson(){let e=this.readString().replaceAll("https://framerusercontent.com/","/_assets/");return JSON.parse(e)}'
   );
+  // 5. Cache-bust patched CMS runtime chunks so returning browsers bypass stale 24h cache
+  out = out.replace(/shared-lib\.([A-Za-z0-9_-]+)\.mjs(?!\?)/g, "shared-lib.$1.mjs?v=2");
+  out = out.replace(/D0edsgn2i-0\.js(?!\?)/g, "D0edsgn2i-0.js?v=2");
   return out;
 }
 
@@ -153,6 +156,8 @@ function cleanHtml(html) {
   out = out.replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/_assets\\/");
   out = out.replaceAll(ORIGIN, TARGET_ORIGIN);
   out = out.replaceAll("14phucs@gmail.com", "hello@phucvang.space");
+  out = out.replace(/shared-lib\.([A-Za-z0-9_-]+)\.mjs(?!\?)/g, "shared-lib.$1.mjs?v=2");
+  out = out.replace(/D0edsgn2i-0\.js(?!\?)/g, "D0edsgn2i-0.js?v=2");
   return out;
 }
 

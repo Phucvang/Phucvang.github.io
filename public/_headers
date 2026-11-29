@@ -4,9 +4,12 @@
 
 /_assets/sites/*.mjs
   Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
 
 /_assets/modules/*.js
   Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
 
 /_assets/modules/*.mjs
   Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
