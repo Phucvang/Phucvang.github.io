@@ -24,7 +24,6 @@ const routes = [
   { route: "/", outFile: "index.html" },
   { route: "/playground", outFile: "playground.html" },
   { route: "/about", outFile: "about.html" },
-  { route: "/contact", outFile: "contact.html" },
   ...publishedItems.map((it) => ({
     route: `/work/${it.slug}`,
     outFile: `work/${it.slug}.html`,
