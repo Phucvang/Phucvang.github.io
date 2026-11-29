@@ -150,8 +150,9 @@ function cleanHtml(html) {
   out = out.replaceAll("https://framer.com/edit/init.mjs", "/_assets/__noop.mjs");
   out = out.replaceAll("https://framer.com/edit", "/_assets/__noop");
   out = out.replaceAll("14phucs@gmail.com", "hello@phucvang.space");
+  const gscMeta = `<meta name="google-site-verification" content="unhJpRaWKAwjFyYCBePCYnRd91wXSeF3M_iyDHJnDSk" />`;
   const hideStyle = `<style id="pf-clean-host">#__framer-badge-container,.__framer-badge,[class*="__framer-badge"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important}[data-framer-name="Work page"] [data-framer-name="Cover"]{display:none!important}</style>`;
-  out = out.replace("</head>", `${hideStyle}\n</head>`);
+  out = out.replace("</head>", `${gscMeta}\n${hideStyle}\n</head>`);
   out = out.replaceAll("https://framerusercontent.com/", "/_assets/");
   out = out.replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/_assets\\/");
   out = out.replaceAll(ORIGIN, TARGET_ORIGIN);
