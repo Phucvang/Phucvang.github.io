@@ -290,4 +290,18 @@ const cleanProjects = publishedItems
 
 fs.writeFileSync(path.join(SRC_DATA, "projects.json"), JSON.stringify(cleanProjects, null, 2), "utf8");
 
-console.log(`\n✅ Mirror complete! Total HTML pages: ${rawHtmlByFile.size}, Total self-hosted assets: ${downloaded.size}, Clean CMS projects: ${cleanProjects.length}`);
+// Generate clean sitemap.xml from live mirrored routes (removes deleted /contact, includes all 24 /work/:slug)
+const todayIso = new Date().toISOString().slice(0, 10);
+const sitemapXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map((r) => `  <url><loc>${TARGET_ORIGIN}${r.route}</loc><lastmod>${todayIso}</lastmod></url>`),
+  "</urlset>",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(PUB, "sitemap.xml"), sitemapXml, "utf8");
+
+// Remove deleted /contact route directory if left over from earlier mirror
+fs.rmSync(path.join(PUB, "contact"), { recursive: true, force: true });
+
+console.log(`\n✅ Mirror complete! Total HTML pages: ${rawHtmlByFile.size}, Total self-hosted assets: ${downloaded.size}, Clean CMS projects: ${cleanProjects.length}, Sitemap URLs: ${routes.length}`);
