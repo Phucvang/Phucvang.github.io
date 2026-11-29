@@ -20,13 +20,25 @@ const rawCms = JSON.parse(fs.readFileSync(path.join(SRC_DATA, "cms_projects.raw.
 const fieldById = Object.fromEntries(rawCms.fields.map((f) => [f.id, f.name]));
 const publishedItems = rawCms.items.filter((it) => !it.draft);
 
+// Discover ALL live /work/:slug routes directly from Framer's sitemap.xml so no project is ever missed!
+const slugSet = new Set(publishedItems.map((it) => it.slug));
+try {
+  const smRes = await fetch(`${ORIGIN}/sitemap.xml`, { headers: { "User-Agent": "Mozilla/5.0" } });
+  if (smRes.ok) {
+    const smXml = await smRes.text();
+    for (const m of smXml.matchAll(/<loc>https?:\/\/[^/]+\/work\/([^<\s/]+)<\/loc>/g)) {
+      slugSet.add(m[1]);
+    }
+  }
+} catch {}
+
 const routes = [
   { route: "/", outFile: "index.html" },
   { route: "/playground", outFile: "playground.html" },
   { route: "/about", outFile: "about.html" },
-  ...publishedItems.map((it) => ({
-    route: `/work/${it.slug}`,
-    outFile: `work/${it.slug}.html`,
+  ...Array.from(slugSet).map((slug) => ({
+    route: `/work/${slug}`,
+    outFile: `work/${slug}.html`,
   })),
 ];
 
@@ -101,8 +113,8 @@ function patchJsBundle(txt) {
     "`${location.origin}/_assets/modules/$2/$1`"
   );
   out = out.replace(
-    /async function w\(e,t\)\{let n=We\(t\),r=\[\],i=0;for\(let e of n\)r\.push\(`\$\{e\.from\}-\$\{e\.to-1\}`\),i\+=e\.to-e\.from;let a=new URL\(e\),o=r\.join\(`,\s*`\);a\.searchParams\.set\(`range`,o\);let s=await U\(a\);if\(s\.status!==200\)throw Error\(`Request failed: \$\{s\.status\} \$\{s\.statusText\}`\);let c=await s\.arrayBuffer\(\),l=new Uint8Array\(c\);if\(l\.length!==i\)throw Error\(`Request failed: Unexpected response length`\);let u=new it,d=0;for\(let e of n\)\{let t=e\.to-e\.from,n=d\+t,r=l\.subarray\(d,n\);u\.write\(e\.from,r\),d=n\}return t\.map\(e=>u\.read\(e\.from,e\.to-e\.from\)\)\}/g,
-    'const __cmsCache=new Map();async function w(e,t){let p=__cmsCache.get(e);if(!p){p=fetch(e).then(r=>{if(!r.ok)throw Error("CMS fetch "+r.status);return r.arrayBuffer()}).then(b=>new Uint8Array(b));__cmsCache.set(e,p)}let full=await p;return t.map(q=>full.slice(q.from,q.to))}'
+    /async function ([a-zA-Z_$][\w$]*)\(e,t\)\{let n=[a-zA-Z_$][\w$]*\(t\),r=\[\],i=0;for\(let e of n\)r\.push\(`\$\{e\.from\}-\$\{e\.to-1\}`\),i\+=e\.to-e\.from;let a=new URL\(e\),o=r\.join\(`,\s*`\);a\.searchParams\.set\(`range`,o\);let s=await [a-zA-Z_$][\w$]*\(a\);if\(s\.status!==200\)throw Error\(`Request failed: \$\{s\.status\} \$\{s\.statusText\}`\);let c=await s\.arrayBuffer\(\),l=new Uint8Array\(c\);if\(l\.length!==i\)throw Error\(`Request failed: Unexpected response length`\);let u=new [a-zA-Z_$][\w$]*,d=0;for\(let e of n\)\{let t=e\.to-e\.from,n=d\+t,r=l\.subarray\(d,n\);u\.write\(e\.from,r\),d=n\}return t\.map\(e=>u\.read\(e\.from,e\.to-e\.from\)\)\}/g,
+    'const __cmsCache=new Map();async function $1(e,t){let p=__cmsCache.get(e);if(!p){p=fetch(e).then(r=>{if(!r.ok)throw Error("CMS fetch "+r.status);return r.arrayBuffer()}).then(b=>new Uint8Array(b));__cmsCache.set(e,p)}let full=await p;return t.map(q=>full.slice(q.from,q.to))}'
   );
 
   // 3. Allow self-hosted sticker images in PeelableStickers bundles
